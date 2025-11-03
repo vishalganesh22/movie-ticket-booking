@@ -1,0 +1,24 @@
+:host {
+  display: block;
+  height: 100%;
+}
+.layout {
+  display: flex;
+  gap: 16px;
+  padding: 16px;
+}
+.main {
+  flex: 1 1 0;
+}
+.aside {
+  width: 320px;
+}
+
+@media (max-width: 900px) {
+  .layout {
+    flex-direction: column;
+  }
+  .aside {
+    width: auto;
+  }
+}

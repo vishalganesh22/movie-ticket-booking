@@ -1,0 +1,56 @@
+<div class="seat-map-container">
+  <div class="seat-layout">
+    <div class="seat-grid">
+      @for (row of rows; track row) {
+        <div class="seat-row-wrapper">
+          <div class="row-label">{{ row }}</div>
+
+          <div class="seat-row">
+            @for (seat of seats | seatRowFilter: row; track seat.id) {
+              <button
+                class="seat"
+                [ngClass]="seat.state"
+                (click)="toggle(seat)"
+                [disabled]="seat.state === 'reserved'"
+              >
+                {{ seat.number }}
+              </button>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+
+  <div class="selection-summary">
+    <h3>Your selection</h3>
+
+    <ng-container *ngIf="selectedSeats.length; else noSeats">
+      <p>Seats: {{ selectedSeatLabels }}</p>
+      <p>Total: ₹{{ totalCost }}</p>
+    </ng-container>
+
+    <ng-template #noSeats>
+      <p>No seats selected</p>
+    </ng-template>
+
+    <div class="actions">
+      <button (click)="proceed()" [disabled]="selectedSeats.length === 0">
+        Proceed
+      </button>
+      <button
+        (click)="confirmSelection()"
+        [disabled]="selectedSeats.length === 0"
+      >
+        Confirm
+      </button>
+    </div>
+
+    <div *ngIf="showSummary" class="summary-popup">
+      <h4>Booking Summary</h4>
+      <p>Seats: {{ selectedSeatLabels }}</p>
+      <p>Total: ₹{{ totalCost }}</p>
+      <button (click)="confirmSelection()">Confirm Booking</button>
+    </div>
+  </div>
+</div>
